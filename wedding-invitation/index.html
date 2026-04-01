@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지수 ♥ 세희 결혼합니다</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #fdf8f2;
+      --rose: #c9837a;
+      --rose-light: #e8b4b0;
+      --gold: #b89b6e;
+      --dark: #3a3028;
+      --gray: #7a7068;
+    }
+
+    body {
+      background: var(--cream);
+      font-family: 'Noto Serif KR', serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── 헤더 ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(160deg, #fdf4ee 0%, #f9ece8 60%, #f5e6df 100%);
+      padding: 60px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,131,122,0.12), transparent 70%);
+    }
+    .hero::before { width: 600px; height: 600px; top: -150px; right: -150px; }
+    .hero::after  { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+
+    .flower-top {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.2s forwards;
+    }
+
+    .invite-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      color: var(--rose);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    .names {
+      margin: 28px 0 20px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+    .names h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      color: var(--dark);
+      line-height: 1;
+      font-style: italic;
+    }
+    .names .and {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--rose);
+      margin: 6px 0;
+      font-style: italic;
+    }
+
+    .date-line {
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-top: 10px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: var(--rose-light);
+      margin: 30px auto;
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 2;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    /* ── 섹션 공통 ── */
+    section {
+      padding: 80px 20px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--rose);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--dark);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .section-body {
+      font-size: 0.95rem;
+      line-height: 2.2;
+      color: var(--gray);
+    }
+
+    /* ── 갤러리 ── */
+    .gallery-section { background: #f9f3ee; padding: 80px 20px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .photo-card {
+      aspect-ratio: 3/4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--rose-light), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      position: relative;
+    }
+    .photo-card::after {
+      content: '사진';
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.7rem;
+      font-family: 'Noto Serif KR', serif;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.8);
+    }
+    .photo-card:nth-child(2) { grid-row: span 2; aspect-ratio: auto; }
+
+    /* ── 달력 카운트다운 ── */
+    .countdown-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 36px 0;
+      flex-wrap: wrap;
+    }
+    .count-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: white;
+      border: 1px solid var(--rose-light);
+      border-radius: 12px;
+      padding: 18px 24px;
+      min-width: 80px;
+      box-shadow: 0 4px 20px rgba(201,131,122,0.08);
+    }
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--rose);
+      font-style: italic;
+      line-height: 1;
+    }
+    .count-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    /* ── 예식장 ── */
+    .venue-card {
+      background: white;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 8px 40px rgba(58,48,40,0.06);
+      margin-top: 30px;
+      text-align: left;
+    }
+    .venue-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .venue-name { font-size: 1.15rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+    .venue-detail { font-size: 0.88rem; color: var(--gray); line-height: 1.8; }
+    .venue-map {
+      margin-top: 20px;
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #e8e0d8, #d8cfc8);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── RSVP ── */
+    .rsvp-section { background: linear-gradient(160deg, #f9ece8, #fdf4ee); }
+    .rsvp-form { margin-top: 32px; }
+    .rsvp-form input, .rsvp-form select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--rose-light);
+      border-radius: 10px;
+      background: white;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .rsvp-form input:focus, .rsvp-form select:focus {
+      border-color: var(--rose);
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { background: #b87068; }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* ── 연락처 ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .contact-card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(58,48,40,0.05);
+    }
+    .contact-role { font-size: 0.7rem; letter-spacing: 0.3em; color: var(--rose); margin-bottom: 6px; }
+    .contact-name { font-size: 1rem; font-weight: 600; color: var(--dark); margin-bottom: 10px; }
+    .contact-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--rose-light);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--rose);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+    }
+    .contact-btn:hover { background: var(--rose); color: white; }
+
+    /* ── 푸터 ── */
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      border-top: 1px solid rgba(201,131,122,0.2);
+      font-size: 0.78rem;
+      color: var(--rose-light);
+      letter-spacing: 0.2em;
+    }
+
+    /* ── 애니메이션 ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-card:nth-child(2) { grid-row: span 1; aspect-ratio: 3/4; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── 히어로 ── -->
+<div class="hero">
+  <div class="flower-top">🌸</div>
+  <p class="invite-label">Wedding Invitation</p>
+  <div class="names">
+    <h1>지수</h1>
+    <div class="and">&amp;</div>
+    <h1>세희</h1>
+  </div>
+  <p class="date-line">2026 · 06 · 13 · SAT · PM 12:00</p>
+  <div class="divider"></div>
+  <p class="hero-sub">
+    저희 두 사람이 하나가 되는 날<br>
+    소중한 분들을 초대합니다
+  </p>
+</div>
+
+<!-- ── 인사말 ── -->
+<section>
+  <p class="section-label reveal">Our Story</p>
+  <h2 class="section-title reveal">함께여서 더 빛나는 날</h2>
+  <p class="section-body reveal">
+    서로 다른 길을 걸어온 두 사람이<br>
+    같은 방향을 바라보게 되었습니다.<br><br>
+    오랜 기다림 끝에 찾아온 설렘과 행복을<br>
+    소중한 분들과 함께 나누고 싶습니다.<br><br>
+    부족한 두 사람이 서로를 아끼고 사랑하며<br>
+    더 나은 사람이 될 수 있도록<br>
+    따뜻한 마음으로 축복해 주세요.
+  </p>
+</section>
+
+<!-- ── 갤러리 ── -->
+<div class="gallery-section">
+  <div style="text-align:center; max-width:700px; margin:0 auto;">
+    <p class="section-label reveal">Gallery</p>
+    <h2 class="section-title reveal" style="font-style:italic;">우리의 순간들</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="photo-card">📷</div>
+    <div class="photo-card">📷</div>
+    <div class="photo-card">📷</div>
+    <div class="photo-card">📷</div>
+    <div class="photo-card">📷</div>
+  </div>
+</div>
+
+<!-- ── 카운트다운 ── -->
+<section>
+  <p class="section-label reveal">D-Day</p>
+  <h2 class="section-title reveal">결혼식까지</h2>
+  <div class="countdown-wrap reveal" id="countdown">
+    <div class="count-box"><span class="count-num" id="cd-days">--</span><span class="count-label">DAYS</span></div>
+    <div class="count-box"><span class="count-num" id="cd-hours">--</span><span class="count-label">HOURS</span></div>
+    <div class="count-box"><span class="count-num" id="cd-mins">--</span><span class="count-label">MINS</span></div>
+    <div class="count-box"><span class="count-num" id="cd-secs">--</span><span class="count-label">SECS</span></div>
+  </div>
+</section>
+
+<!-- ── 예식장 ── -->
+<section>
+  <p class="section-label reveal">Location</p>
+  <h2 class="section-title reveal">오시는 길</h2>
+  <div class="venue-card reveal">
+    <div class="venue-icon">🏛️</div>
+    <div class="venue-name">더 플라자 호텔 서울 · 다이아몬드홀</div>
+    <div class="venue-detail">
+      서울특별시 중구 소공로 119<br>
+      Tel. 02-771-2200<br><br>
+      지하철 1·2호선 시청역 5번 출구 도보 3분<br>
+      주차는 호텔 지하 주차장 이용 (무료 3시간)
+    </div>
+    <div class="venue-map">🗺️ &nbsp; 지도 로딩 중...</div>
+  </div>
+</section>
+
+<!-- ── RSVP ── -->
+<section class="rsvp-section" style="max-width:100%; padding: 80px 20px;">
+  <div style="max-width:500px; margin:0 auto;">
+    <p class="section-label reveal">RSVP</p>
+    <h2 class="section-title reveal">참석 여부를 알려주세요</h2>
+    <p class="section-body reveal" style="margin-bottom:0;">
+      원활한 준비를 위해 2026년 5월 30일까지<br>참석 여부를 회신해 주시면 감사하겠습니다.
+    </p>
+    <form class="rsvp-form reveal" onsubmit="handleRSVP(event)">
+      <input type="text" placeholder="성함" required />
+      <input type="tel" placeholder="연락처 (010-0000-0000)" />
+      <select required>
+        <option value="" disabled selected>참석 여부</option>
+        <option value="yes">참석하겠습니다 🎉</option>
+        <option value="no">아쉽지만 참석이 어렵습니다</option>
+      </select>
+      <select>
+        <option value="" disabled selected>인원 수</option>
+        <option>1명</option>
+        <option>2명</option>
+        <option>3명</option>
+        <option>4명 이상</option>
+      </select>
+      <button class="btn-submit" type="submit">참석 의사 전달하기</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── 연락처 ── -->
+<section>
+  <p class="section-label reveal">Contact</p>
+  <h2 class="section-title reveal">연락처</h2>
+  <div class="contact-grid reveal">
+    <div class="contact-card">
+      <div class="contact-role">신랑</div>
+      <div class="contact-name">지수</div>
+      <a class="contact-btn" href="tel:010-1234-5678">📞 전화하기</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-role">신부</div>
+      <div class="contact-name">세희</div>
+      <a class="contact-btn" href="tel:010-8765-4321">📞 전화하기</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-role">신랑 측 혼주</div>
+      <div class="contact-name">김철수 · 박영희</div>
+      <a class="contact-btn" href="tel:010-1111-2222">📞 전화하기</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-role">신부 측 혼주</div>
+      <div class="contact-name">이상민 · 최순자</div>
+      <a class="contact-btn" href="tel:010-3333-4444">📞 전화하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 푸터 ── -->
+<footer>
+  <p>🌸 &nbsp; 2026.06.13 &nbsp; 지수 ♥ 세희 &nbsp; 🌸</p>
+  <p style="margin-top:10px;">소중한 걸음 감사합니다</p>
+</footer>
+
+<script>
+  // 카운트다운
+  const weddingDate = new Date('2026-06-13T12:00:00');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = weddingDate - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-mins').textContent = '0';
+      document.getElementById('cd-secs').textContent = '0';
+      return;
+    }
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 스크롤 reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // RSVP
+  function handleRSVP(e) {
+    e.preventDefault();
+    alert('참석 의사가 전달되었습니다! 소중한 마음 감사합니다 🌸');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
